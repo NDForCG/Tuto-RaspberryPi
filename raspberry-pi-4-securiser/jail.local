@@ -1,0 +1,11 @@
+# /etc/fail2ban/jail.local  (on ne modifie jamais jail.conf)
+[sshd]
+enabled = true
+maxretry = 3
+findtime = 10m
+bantime = 10m
+
+# Seulement si le jail ne démarre pas parce que fail2ban ne sait pas lire le journal
+# systemd (cas du conteneur Ubuntu du tutoriel) et que ton Pi écrit dans /var/log/auth.log :
+# backend = polling
+# logpath = /var/log/auth.log
